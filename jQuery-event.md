@@ -46,7 +46,7 @@ $("이벤트 대상 선택").이벤트 등록 메서드(function(){
 ```
 ```html
 <button id="btn1">버튼</button>
-$(".btn1").click(function(){
+$("#btn1").click(function(){
      alert("welcome");
 });
 ```
