@@ -53,3 +53,55 @@ $("#btn1").click(function(){
 
 
  - **그룹이벤트**
+  그룹 이벤트 등록 메서드는 대상에 한 가지 동작 이상의 이벤트를 등록할 수 있다. on() 메서드를 사용하여 이벤트를 등록한다.
+
+```html
+1. on() 메서드 등록 방식1
+$("이벤트 대상 선택").on("이벤트 종류1 이벤트 종류2 ... 이벤트 종류n",
+function(){
+    자바스크립트코드;
+});
+
+2. on() 메서드 등록 방식2
+$("이벤트 대상 선택").on({
+   "이벤트 종류1 이벤트 종류2 ... 이벤트 종류n" : function() {
+      자바스크립트 코드;
+   }
+});
+
+3. on() 메서드 등록 방식3
+$("이벤트 대상 선택").on({
+   "이벤트 종류1" : function(){ 자바스크립트 코드; 1 },
+   "이벤트 종류2" : function(){ 자바스크립트 코드; 2 },
+   "이벤트 종류3" : function(){ 자바스크립트 코드; 3 },
+           ....
+   "이벤트 종류n" : function(){ 자바스크립트 코드; n },
+```
+
+ 1. on() 메서드 등록 방식1
+```html
+$("#btn1").on("mouseover focus", function(){
+   console.log("welcome");
+})
+```
+
+ 2. on() 메서드 등록 방식1
+```html
+$("#btn1").on({
+   "mouseover focus" : function(){
+     console.log("welcome");
+   }
+});
+```
+
+ 3. on() 메서드 등록 방식1
+```html
+$("#btn1").on({
+   "mouseover" : function(){
+     console.log("welcome");
+   },
+   "focus" : function(){
+     console.log("welcome");
+   }
+});
+```
