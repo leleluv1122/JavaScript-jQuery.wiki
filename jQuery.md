@@ -34,3 +34,6 @@
  - `$(".text")` : `$(".text")` - `<input>` 요소 중 type 속성값이 "text"인 요소만 선택한다.
  - `$(".selected")` : `$(".selected")` - selected 속성이 적용된 요소만 선택한다.
  - `$(".checked")` : `$(".checked")` - checked 속성이 적용된 요소만 선택한다.
+
+### 그 외의 선택자 - 콘텐츠 탐색 선택자
+ - 
