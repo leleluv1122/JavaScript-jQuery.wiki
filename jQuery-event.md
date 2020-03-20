@@ -228,3 +228,32 @@ $(".btn").on("mouseover focus", function(){
  $("이벤트 대상 선택").change();
 ```
 
+## 키보드 이벤트
+ 키보드 이벤트는 사용자가 키보드로 입력을 하면 발생한다.
+
+### keydown()/keyup()/keypress() 이벤트 메서드
+ keydown()와 keypress() 이벤트 메서드는 선택한 요소에서 키보드 자판을 눌렀을 때 이벤트를 발생시키거나 해당 이벤트를 강제로 발생시킨다. 두 이벤트의 차이점을 보면 keydown()은 모든 키(한글 키 제외)에 대해서 이벤트를 발생시키지만, keypress()는 기능키(F1 ~ F12, Alt, Ctrl, Shift, Backspace, Caps Lock, 한/영, Tab 등)에 대해서는 이벤트를 발생시키지 않는다.
+
+```java
+1. keydown 이벤트 등록
+  1. $("이벤트 대상 선택").keydown(function() { 자바스크립트 코드; });
+  2. $("이벤트 대상 선택").on("keydown", function() { 자바스크립트 코드; });
+
+2. keydown 이벤트 강제 발생 
+  $("이벤트 대상 선택").keydown();
+
+3. keyup 등록
+  1. $("이벤트 대상 선택").keyup(function() { 자바스크립트 코드; });
+  2. $("이벤트 대상 선택").on("keyup", function(){ 자바스크립트 코드; });
+
+4. keyup 이벤트 강제 발생
+  $("이벤트 대상 선택").keyup();
+
+5. keypress 등록
+  1. $("이벤트 대상 선택").keypress(function() { 자바스크립트 코드; });
+  2. $("이벤트 대상 선택").on("keypress", function(){ 자바스크립트 코드; });
+
+6. keypress 이벤트 강제 발생
+  $("이벤트 대상 선택").keypress();
+```
+
