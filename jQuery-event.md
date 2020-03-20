@@ -187,3 +187,32 @@ $("이벤트 대상 선택").mousemove(function(매개변수){
  $("이벤트 대상 선택").focusout();
 ```
 
+## 키보드로 마우스 이벤트 대응하기
+ 키보드 접근성이란 어떤 대상 요소에 마우스 이벤트를 등록했을 때 마우스 없이 키보드로 대상 요소를 사용할 수 있게 하는 것을 말한다.
+
+ **마우스 이벤트에 대한 키보드 대응 이벤트**
+```
+     마우스 이벤트  :  키보드 이벤트
+        mouseover   :   focus
+        mouseout    :   blur 
+```
+
+### 1. 키보드 접근성을 배려하지 않은 이벤트 예 (비추천)
+```
+<button class="btn">버튼</button>
+<p class="txt_1">내용1</p>
+
+$(".btn").mouseover(function(){
+   $(".txt_1").hide();
+});
+```
+
+### 3. 키보드 접근성을 배려한 이벤트 예 (추천)
+```
+<button class="btn">버튼</button>
+<p class="txt_1">내용1</p>
+
+$(".btn").on("mouseover focus", function(){
+   $(".txt_1").hide();
+});
+```
