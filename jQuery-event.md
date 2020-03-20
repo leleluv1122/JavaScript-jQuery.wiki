@@ -216,3 +216,15 @@ $(".btn").on("mouseover focus", function(){
    $(".txt_1").hide();
 });
 ```
+
+### change() 이벤트 메서드
+ change() 이벤트 메서드는 선택한 폼 요소의 값(value)을 새 값으로 바꾼다. 그리고 포커스가 다른 요소로 이동하면 이벤트를 발생시킨다.
+```
+1. focus 이벤트 등록
+ $("이벤트 대상 선택").change(function() { 자바스크립트 코드; });
+ $("이벤트 대상 선택").on("change", function() { 자바스크립트 코드; });
+
+2. focus 이벤트 강제 발생
+ $("이벤트 대상 선택").change();
+```
+
