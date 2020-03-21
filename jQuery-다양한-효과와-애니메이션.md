@@ -44,3 +44,32 @@ $("#box").slideUp(2000, "linear", function() {
 ```
 $("요소 선택").fadeTo(효과 소요 시간, 투명도, 콜백 함수);
 ```
+
+## 동작을 불어넣는 애니메이션 메서드
+ 애니메이션 메서드를 적용하면 스타일을 적용한 요소를 움직이게 할 수 있다.
+
+### animate() 메서드
+ animate() 메서드를 이용하면 선택한 요소에 다양한 동작(motion) 효과를 적용할 수 있다. 예를 들어 요소를 앞으로 이동시키거나 점차 커지게 하는 등 다양한 동작을 적용할 수 있다.
+
+```java
+$("요소 선택").animate({스타일 속성}, 적용 시간, 가속도, 콜백 함수)
+```
+
+ex
+```html
+<script>
+$(function(){
+	$(".btn1").on("click", function( ) {
+		$(".txt1").animate({
+			marginLeft:"500px",
+			fontSize:"30px"
+		},
+		2000, "linear", function( ) {
+			alert("모션 완료!"); 
+		});
+	});
+</script>
+<style>
+	.txt1{background-color: aqua;}
+</style>
+```
