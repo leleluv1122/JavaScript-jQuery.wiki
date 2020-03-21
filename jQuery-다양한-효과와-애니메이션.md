@@ -138,3 +138,10 @@ $(".txt1").delay(3000).animate({marginLeft:"500px"}, 1000);
 3. dequeue() 메서드
  $("요소 선택").dequeue();
 ```
+
+### clearQueue() 메서드
+ 진행 중인(첫 번째) 애니메이션을 제외하고 큐에서 대기하는 모든 애니메이션 함수를 제거한다.
+
+```java
+$("요소 선택").clearQueue();
+```
