@@ -83,7 +83,44 @@ $(function(){
  애니메이션 메서드는 함수가 적용된 순서대로 큐(queue)라는 저장소(memory)에 저장된다. 큐는 FIFO(First In First Out)이다. 큐에 저장된 애니메이션 대기열이 있다면 먼저 들어간 애니메이션이 먼저 실행된다.
 
 ```html
-$(".txt").animate({marginLeft : "200px"}, 1000) 
-         .animate({marginTop : "200px"}, 1000)
-         .animate({margin
+$(".txt").animate({marginLeft : "200px"}, 1000)   -   1
+         .animate({marginTop : "200px"}, 1000)    -   2
+         .animate({marginLeft : 0}, 1000)         -   3
+         .animate({marginTop : 0}, 1000)          -   4
+```
+1 -> 2 -> 3 -> 4 순서대로 실행된다.
+
+  **애니메이션 효과 제어 메서드의 종류**
+   - stop() : 현재 실행 중인 효과를 모두 정지시킨다
+   - delay() : 지정한 시간만큼 지연했다가 애니메이션을 진행한다.
+   - queue() : 큐에 사용자 정의 함수를 추가하거나 큐에 대기 중인 함수를 배열에 담아 반환한다. 그리고 queue() 메서드 이후의 애니메이션 효과 메서드는 모두 취소한다.
+   - clearQueue() : 큐에서 처음으로 진행하고 있는 애니메이션만 제외하고 대기 중인 애니메이션은 모두 제거한다.
+   - dequeue() : queue() 메서드를 이용하면 대기하고 있는 애니메이션 메서드는 제거된다. 하지만 dequeue() 메서드를 이용하면 메서드가 제거되는 것을 막을 수 있다.
+   - finish() : 선택한 요소의 진행 중인 애니메이션을 강제로 완료 시점으로 보낸 후 종료한다.
+
+### stop()/delay() 메서드
+
+```java
+1. $("요소 선택").stop();
+2. $("요소 선택").stop(clearQueue, finish);
+```
+
+```java
+1. 진행 중인 애니메이션만 정지
+ $(".txt1").animate({opacity:0.5}, 1000)
+  .animate({marginLeft:"500px"}, 1000);
+ $(".txt").stop();
+
+2. 대기 중인 애니메이션은 제거하고 진행 중인 애니메이션은 강제로 종료하는 경우
+ $(".txt2").animate({opacity:0.5}, 1000)
+  .animate({marginLeft:"500px"}, 1000);
+ $(".txt2").stop(true, true);
+```
+
+```java
+$("요소 선택").delay(지연 시간).애니메이션 효과 메서드();
+```
+
+```java
+$(".txt1").delay(3000).animate({marginLeft:"500px"}, 1000);
 ```
